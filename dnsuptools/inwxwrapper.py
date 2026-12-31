@@ -19,6 +19,7 @@ class INWXwrapper:
         self.__conn = None
         self.__userDict = {'default': 'user'}
         self.__passwdDict = {'default': 'passwd'}
+        self.__sharedSecretDict = {}
         self.__rv = None
         self.__openedDomain = ''
         self.__isConnected = False
@@ -41,6 +42,14 @@ class INWXwrapper:
 
     def setPasswdDict(self, passwdDict):
         self.__passwdDict = passwdDict
+
+    def setSharedSecretDict(self, sharedSecretDict):
+        """Shared secrets (the text of the QR code) by domain, only needed for
+        accounts with two-factor authentication."""
+        self.__sharedSecretDict = sharedSecretDict
+
+    def getSharedSecret(self, domain):
+        return getDictLike(self.__sharedSecretDict, str(domain), self.__sharedSecretDict.get('default'))
 
     def getPasswd(self, domain):
         domain = str(domain)
@@ -69,11 +78,11 @@ class INWXwrapper:
                 return
         self.connect()
         loggedInCredentials = {'lang': 'en', 'user': self.getUser(domain), 'pass': self.getPasswd(domain)}
-        log.debug(loggedInCredentials)
-        self.__rv = self.__conn.login(loggedInCredentials['user'], loggedInCredentials['pass'])
+        log.debug('INWX login for {} as {}'.format(domain, loggedInCredentials['user']))
+        self.__rv = self.__conn.login(loggedInCredentials['user'], loggedInCredentials['pass'], self.getSharedSecret(domain))
         log.debug(self.__rv)
         if 1000 != self.__rv['code']:
-            return
+            raise RuntimeError('INWX login for {} failed: {} {}'.format(domain, self.__rv['code'], self.__rv.get('msg', '')))
         self.__loggedInCredentials = dict(loggedInCredentials)
         self.__openedDomain = str(domain)
         self.__isLoggedIn = True

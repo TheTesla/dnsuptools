@@ -1,9 +1,0 @@
-#!/bin/bash
-
-
-python3 dnsuptools/__init__.py
-
-
-# add before commit
-git add -A
-
