@@ -3,7 +3,7 @@
 
 import unittest
 from dnsuptools import dnsupdate
-from tests.passwords import inwxUserDict, inwxPasswdDict
+from tests.live import LIVE, NOTLIVE, inwxUserDict, inwxPasswdDict
 
 #turl = "test23.bahn.cf"
 turl = "test42.bahn.cf"
@@ -54,6 +54,7 @@ class TestDNSUpdateMiscFncs(unittest.TestCase):
 
 
 
+@unittest.skipUnless(LIVE, NOTLIVE)
 class TestDNSUpdate(unittest.TestCase):
     def setUp(self):
         self.dnsu = dnsupdate.DNSUpdate()

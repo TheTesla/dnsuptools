@@ -3,9 +3,6 @@
 
 import unittest
 from dnsuptools import dnsuptools
-from tests.passwords import inwxUserDict, inwxPasswdDict
-
-turl = "test23.bahn.cf"
 
 class TestDNSUptoolsMiscFncs(unittest.TestCase):
     def testParseNSentry(self):
