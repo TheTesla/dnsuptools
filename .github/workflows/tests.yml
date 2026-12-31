@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  # called by the release workflow
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  unittests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    name: unittests (${{ matrix.python-version }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev
+      - run: pip install .
+      # the live tests are skipped, see tests/live.py
+      - run: python -m unittest discover -v

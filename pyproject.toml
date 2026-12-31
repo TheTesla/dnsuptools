@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "dnsuptools"
+version = "0.0.26"
+description = "Library interfaces to dns service api for query, update, add, delete comfortably."
+authors = ["Stefan Helmert <stefan.helmert@t-online.de>"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/TheTesla/dnsuptools"
+repository = "https://github.com/TheTesla/dnsuptools"
+packages = [{ include = "dnsuptools" }]
+# git ignores this file, a package must never contain it
+exclude = ["**/passwords.py"]
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+# older versions: GHSA-vvf4-9x63-8xvv, GHSA-45c3-73f7-pv4m
+dnspython = ">=2.9.2"
+inwx-domrobot = ">=3.2"
+pycurl = "*"
+pyopenssl = "*"
+simpleloggerplus = ">=0.0.4.post5"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
